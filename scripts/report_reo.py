@@ -178,8 +178,8 @@ def round_metrics(m):
 
 
 def build_tree(snap_rows, terms, ng_rows):
-    """Портфель -> Площадка -> Договор -> Объект (для Махачкалы/Центральныйа
-    площадка = договор, уровень договора не рисуем)."""
+    """Портфель -> Площадка -> Договор -> Объект (если у площадки один
+    договор, уровень договора не рисуется)."""
     objects = sorted({(f.get("object_name") or "").strip() for f in snap_rows
                       if f.get("period") != "contract" and f.get("object_name")})
     obj_contract = {}
@@ -455,6 +455,11 @@ def main():
 
         # --- действие «подгрузить из 1С на дату» (схема A+C, ответ «Нет») ---
         if payload.get("action") == "fetch":
+            if (uf.get("role") or "") not in ("admin", "accounting"):
+                print(json.dumps(err(403, "Подгрузка из 1С доступна только администратору "
+                                          "и бухгалтерии (роль management — только просмотр)"),
+                                 ensure_ascii=False))
+                return
             fetch_date = (payload.get("date") or "").strip()
             fetch_from_1c_action(fetch_date, max_allowed)
             history = load_history(nc)

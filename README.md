@@ -11,15 +11,29 @@
 
 ## Быстрый старт
 
-**Windows:** двойной клик по `start_demo.bat` — сам найдёт Python, при первом
-запуске поставит openpyxl, поднимет сервер и откроет браузер.
+**Windows:** двойной клик по `start_demo.bat` — скрипт использует окружение
+`.venv` (если оно есть), при необходимости установит зависимости из
+`requirements.txt`, поднимет сервер и откроет браузер.
 
 **Вручную (Windows/Linux/Mac):**
 
 ```bash
-pip install openpyxl
+python -m venv .venv
+source .venv/Scripts/activate      # Windows (Git Bash)
+# .venv\Scripts\Activate.ps1       # Windows (PowerShell)
+# source .venv/bin/activate        # Linux/Mac
+pip install -r requirements.txt
 python demo_server.py
-# открыть http://127.0.0.1:8000
+# открыть http://127.0.0.1:8000 (другой порт: python demo_server.py 9000)
+```
+
+Зависимость одна — `openpyxl` (см. `requirements.txt`); Chart.js лежит локально
+в `vendor/chart.umd.min.js`, интернет для работы дашборда не нужен.
+
+Проверка логики (тесты):
+
+```bash
+python -m unittest discover -s tests -v
 ```
 
 Логины (пароль у всех `Demo1234!`):
@@ -29,6 +43,16 @@ python demo_server.py
 | `admin@demo.ru` | admin | всё + панель пользователей + редактор стоимостей |
 | `buh@demo.ru` | accounting | всё + редактор стоимостей |
 | `manager@demo.ru` | management | дашборд (только просмотр) |
+
+## Ограничения демо-версии
+
+- Пользователи и сессии хранятся в памяти: после перезапуска сервера пароли
+  возвращаются к `Demo1234!`, сессии сбрасываются.
+- Подгрузка новых дат из 1С отключена (действие `fetch` возвращает понятную
+  ошибку); доступна только история снапшотов из `data/`.
+- Изменение стоимостей в UI сохраняется в `data/demo_terms.json`.
+- Сервер слушает только `127.0.0.1` — для доступа из сети нужен отдельный
+  reverse-proxy.
 
 ## Что умеет дашборд
 
@@ -100,7 +124,9 @@ flowchart LR
 | `data/demo_records.json` | Синтетические учётные события (формат выгрузки 1С) |
 | `data/demo_terms.json` | Справочник: стоимости договоров, лимиты авансов, флаги |
 | `index.html` | Дашборд (vanilla JS + Chart.js, без сборки) |
+| `vendor/` | Локальная копия Chart.js (офлайн-работа дашборда) |
 | `template.xlsx` | Шаблон Excel-отчёта (структурные формулы) |
+| `tests/` | Модульные тесты ядра (`unittest`) |
 | `1c/` | Модули HTTP-сервиса 1С (BSL) — продовая интеграция |
 | `scripts/` | Продовый конвейер: ETL, генерация Excel, фасад, авторизация |
 

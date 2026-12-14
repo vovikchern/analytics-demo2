@@ -20,7 +20,7 @@ transform_reo_v1.0.py — ETL: выгрузка reo_statement (JSON из 1С) ->
 
 Логика (порт проверенного scripts/_fill_template.py, этап 0):
   - сопоставление: НГ содержит contract_no И keyword (регистронезависимо,
-    без точек/пробелов; "дог19" и "дог.103" нормализуются в одно) -> object_name
+    без точек/пробелов; "ДОГ.№ 101" и "дог.№101" нормализуются в одно) -> object_name
   - периоды: годовые; 2025 делится на 2025H1/2025H2 (единая схема для всех
     объектов; генератор Excel сам соберёт годовые строки для секций без деления)
   - классификация: payment/advance -> advance_money; payment/cession ->
@@ -181,7 +181,7 @@ class Noco:
 
 # ---------------------------------------------------------------- нормализация
 def norm(s):
-    """нижний регистр, без точек и пробелов: 'дог.№101' -> 'дог№9', 'дог.103' -> 'дог19'"""
+    """нижний регистр, без точек и пробелов: 'ДОГ.№ 101' -> 'дог№101'"""
     return (s or "").lower().replace(".", "").replace(" ", "").replace("\u00a0", "")
 
 # ---------------------------------------------------------------- сопоставление
@@ -205,7 +205,10 @@ def object_of(ng, rules):
         return None
     hits = set()
     for rule in rules:
-        if norm(rule["contract_no"]) in n and rule["keyword"] in n:
+        contract = norm(rule.get("contract_no"))
+        keyword = norm(rule.get("keyword"))
+        # пустые части правила не должны совпадать со всем подряд
+        if contract and keyword and contract in n and keyword in n:
             hits.add(rule["object_name"])
     if len(hits) == 1:
         return hits.pop()
