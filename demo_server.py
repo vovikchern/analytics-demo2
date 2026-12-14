@@ -344,15 +344,30 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     import threading
     import webbrowser
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    argv = sys.argv[1:]
+    host = "127.0.0.1"
+    rest, i = [], 0
+    while i < len(argv):
+        if argv[i] == "--host" and i + 1 < len(argv):
+            host = argv[i + 1]
+            i += 2
+            continue
+        if argv[i].startswith("--host="):
+            host = argv[i].split("=", 1)[1]
+            i += 1
+            continue
+        rest.append(argv[i])
+        i += 1
+    args = [a for a in rest if not a.startswith("--")]
     port = int(args[0]) if args else 8000
-    url = f"http://127.0.0.1:{port}"
+    url_host = "127.0.0.1" if host in ("0.0.0.0", "::") else host
+    url = f"http://{url_host}:{port}"
     print(f"Demo server: {url}  (Ctrl+C — выход)")
     print("Логины: admin@demo.ru / buh@demo.ru / manager@demo.ru, пароль Demo1234!")
-    if "--no-browser" not in sys.argv:
+    if "--no-browser" not in rest:
         # открыть браузер после подъёма сервера (запуск двойным кликом)
         threading.Timer(1.0, lambda: webbrowser.open(url)).start()
     try:
-        ThreadingHTTPServer(("127.0.0.1", port), Handler).serve_forever()
+        ThreadingHTTPServer((host, port), Handler).serve_forever()
     except KeyboardInterrupt:
         print("\nСервер остановлен")
