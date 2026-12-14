@@ -28,10 +28,9 @@ import json
 import os
 import secrets
 import sys
-import urllib.error
-import urllib.parse
-import urllib.request
 from datetime import datetime, timedelta, timezone
+
+from common import Noco, fields_of, row_id_of, ok, err
 
 USERS_TABLE = os.environ.get("PORTAL_USERS_TABLE", "portal_users")
 SESSIONS_TABLE = os.environ.get("PORTAL_SESSIONS_TABLE", "portal_sessions")
@@ -47,115 +46,6 @@ PWD_ALPHABET = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789"
 
 def gen_password(length=10):
     return "".join(secrets.choice(PWD_ALPHABET) for _ in range(length))
-
-
-# ---------------------------------------------------------------- NocoDB (v2/v1 fallback)
-class Noco:
-    def __init__(self):
-        self.base_url = os.environ.get("NOCODB_URL", "").rstrip("/")
-        self.token = os.environ.get("NOCODB_TOKEN", "")
-        self.base_id = None
-        self.tables = {}
-
-    def request(self, method, path, params=None, body=None):
-        url = self.base_url + path
-        if params:
-            url += "?" + urllib.parse.urlencode(params)
-        data = json.dumps(body).encode("utf-8") if body is not None else None
-        req = urllib.request.Request(url, data=data, method=method)
-        req.add_header("xc-token", self.token)
-        req.add_header("Content-Type", "application/json")
-        try:
-            with urllib.request.urlopen(req, timeout=60) as resp:
-                raw = resp.read().decode("utf-8")
-                return json.loads(raw) if raw else {}
-        except urllib.error.HTTPError as e:
-            detail = e.read().decode("utf-8", "replace")[:300]
-            raise RuntimeError(f"NocoDB {method} {path} -> HTTP {e.code}: {detail}")
-
-    def connect(self):
-        bases = self.request("GET", "/api/v2/meta/bases")
-        found = None
-        for b in bases.get("list", []):
-            if (b.get("title") or "").lower() == BASE_TITLE.lower():
-                found = b
-                break
-        if not found:
-            titles = [b.get("title") for b in bases.get("list", [])]
-            raise RuntimeError(f"Base '{BASE_TITLE}' not found. Bases: {titles}")
-        self.base_id = found["id"]
-        meta = self.request("GET", f"/api/v2/meta/bases/{self.base_id}/tables")
-        for t in meta.get("list", []):
-            self.tables[t["title"]] = t["id"]
-        if USERS_TABLE not in self.tables:
-            raise RuntimeError(f"Table '{USERS_TABLE}' not found in base '{BASE_TITLE}'")
-        if SESSIONS_TABLE not in self.tables:
-            raise RuntimeError(f"Table '{SESSIONS_TABLE}' not found in base '{BASE_TITLE}'")
-
-    def _try(self, variants):
-        last_err = None
-        for method, path, params, body in variants:
-            try:
-                return self.request(method, path, params=params, body=body)
-            except RuntimeError as e:
-                last_err = e
-                if "HTTP 404" in str(e) or "HTTP 405" in str(e):
-                    continue
-                raise
-        raise last_err
-
-    def list_rows(self, table_title):
-        tid = self.tables[table_title]
-        rows, offset = [], 0
-        while True:
-            params = {"limit": 500, "offset": offset}
-            resp = self._try([
-                ("GET", f"/api/v2/tables/{tid}/rows", params, None),
-                ("POST", f"/api/v2/tables/{tid}/rows/list", None, params),
-                ("GET", f"/api/v1/db/data/v1/{self.base_id}/{tid}", params, None),
-            ])
-            if isinstance(resp, list):
-                chunk, page_info = resp, {}
-            else:
-                chunk = resp.get("list", [])
-                page_info = resp.get("pageInfo", {})
-            rows.extend(chunk)
-            is_last = page_info.get("isLastPage", len(chunk) < 500)
-            if is_last or not chunk:
-                break
-            offset = page_info.get("offset", offset + 500)
-        return rows
-
-    def update_row(self, table_title, row_id, fields):
-        tid = self.tables[table_title]
-        self._try([
-            ("PATCH", f"/api/v2/tables/{tid}/rows/{row_id}", None, fields),
-            ("PATCH", f"/api/v1/db/data/v1/{self.base_id}/{tid}/{row_id}", None, fields),
-        ])
-
-    def delete_row(self, table_title, row_id):
-        tid = self.tables[table_title]
-        self._try([
-            ("DELETE", f"/api/v2/tables/{tid}/rows/{row_id}", None, None),
-            ("DELETE", f"/api/v1/db/data/v1/{self.base_id}/{tid}/{row_id}", None, None),
-        ])
-
-    def insert_row(self, table_title, fields):
-        tid = self.tables[table_title]
-        self._try([
-            ("POST", f"/api/v2/tables/{tid}/rows", None, fields),
-            ("POST", f"/api/v1/db/data/v1/{self.base_id}/{tid}", None, fields),
-        ])
-
-
-def fields_of(row):
-    """Строки NocoDB: v2 — плоские поля, v1 — обёртка {"Id":..,"fields":{...}}."""
-    f = row.get("fields", row)
-    return {k: v for k, v in f.items() if not k.startswith("__")}
-
-
-def row_id_of(row):
-    return row.get("Id") if isinstance(row, dict) else None
 
 
 # ---------------------------------------------------------------- хеши/токены
@@ -400,15 +290,6 @@ def _by_token(nc, token, check_expiry=True):
     return rid, f
 
 
-# ---------------------------------------------------------------- каркас
-def ok(data):
-    return {"status": "success", "data": data}
-
-
-def err(code, message):
-    return {"status": "error", "message": message, "code": code}
-
-
 ACTIONS = {
     "login": action_login,
     "check": action_check,
@@ -429,7 +310,7 @@ def main():
             print(json.dumps(err(400, f"Неизвестное действие: {action}"), ensure_ascii=False))
             return
         nc = Noco()
-        nc.connect()
+        nc.connect([USERS_TABLE, SESSIONS_TABLE])
         result = fn(nc, payload)
         print(json.dumps(result, ensure_ascii=False))
     except Exception as e:  # noqa: BLE001 — наружу всегда JSON

@@ -20,8 +20,9 @@ import secrets
 import string
 import sys
 
-from auth import (Noco, USERS_TABLE, MIN_PASSWORD_LEN, fields_of, row_id_of,
+from auth import (USERS_TABLE, MIN_PASSWORD_LEN, fields_of, row_id_of,
                   make_salt, hash_password)
+from common import Noco
 
 ALPHABET = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789"
 
@@ -109,7 +110,7 @@ def main():
         return 1
     cmd = args[0]
     nc = Noco()
-    nc.connect()
+    nc.connect([USERS_TABLE])
     if cmd == "init":
         cmd_init(nc)
         return 0

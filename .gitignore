@@ -10,3 +10,7 @@ scripts/make_public.py
 _archive_demo_from_REO_0311/
 .gitmsg*.txt
 .venv/
+
+# Локальные секреты и логи
+.env
+*.log

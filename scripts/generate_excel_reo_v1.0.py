@@ -25,12 +25,11 @@ generate_excel_reo_v1.0.py — отчёт Demo_Report: NocoDB снапшот -> 
 import argparse
 import json
 import os
-import urllib.error
-import urllib.parse
-import urllib.request
 from datetime import date, datetime
 
 import openpyxl
+
+from common import Noco, fields_of, num
 
 PAGE_LIMIT = 500
 TABLE_TITLES = {
@@ -72,91 +71,7 @@ VALUE_COLS = {"advance_money": 5, "advance_cession": 6,   # E, F
               "works_paid": 10, "closed_advance": 12,     # J, L
               "realization": 14}                          # N
 
-# ---------------------------------------------------------------- NocoDB API
-class Noco:
-    def __init__(self, base_url, token, base_title):
-        self.base_url = base_url.rstrip("/")
-        self.token = token
-        self.base_title = base_title
-        self.base_id = None
-        self.tables = {}
-
-    def request(self, method, path, params=None, body=None):
-        url = self.base_url + path
-        if params:
-            url += "?" + urllib.parse.urlencode(params)
-        data = json.dumps(body).encode("utf-8") if body is not None else None
-        req = urllib.request.Request(url, data=data, method=method)
-        req.add_header("xc-token", self.token)
-        req.add_header("Content-Type", "application/json")
-        try:
-            with urllib.request.urlopen(req, timeout=60) as resp:
-                raw = resp.read().decode("utf-8")
-                return json.loads(raw) if raw else {}
-        except urllib.error.HTTPError as e:
-            detail = e.read().decode("utf-8", "replace")[:300]
-            raise RuntimeError(f"NocoDB {method} {path} -> HTTP {e.code}: {detail}")
-
-    def connect(self):
-        bases = self.request("GET", "/api/v2/meta/bases")
-        found = None
-        for b in bases.get("list", []):
-            if (b.get("title") or "").lower() == self.base_title.lower():
-                found = b
-                break
-        if not found:
-            titles = [b.get("title") for b in bases.get("list", [])]
-            raise RuntimeError(f"Base '{self.base_title}' not found. Bases: {titles}")
-        self.base_id = found["id"]
-        meta = self.request("GET", f"/api/v2/meta/bases/{self.base_id}/tables")
-        for t in meta.get("list", []):
-            self.tables[t["title"]] = t["id"]
-        missing = [t for t in TABLE_TITLES.values() if t not in self.tables]
-        if missing:
-            raise RuntimeError(f"Tables not found in base: {missing}")
-
-    def _try(self, variants):
-        last_err = None
-        for method, path, params, body in variants:
-            try:
-                return self.request(method, path, params=params, body=body)
-            except RuntimeError as e:
-                last_err = e
-                if "HTTP 404" in str(e) or "HTTP 405" in str(e):
-                    continue
-                raise
-        raise last_err
-
-    def list_rows(self, table_title):
-        tid = self.tables[table_title]
-        rows, offset = [], 0
-        while True:
-            params = {"limit": PAGE_LIMIT, "offset": offset}
-            resp = self._try([
-                ("GET", f"/api/v2/tables/{tid}/rows", params, None),
-                ("POST", f"/api/v2/tables/{tid}/rows/list", None,
-                 {"limit": PAGE_LIMIT, "offset": offset}),
-                ("GET", f"/api/v1/db/data/v1/{self.base_id}/{tid}", params, None),
-            ])
-            if isinstance(resp, list):
-                chunk, page_info = resp, {}
-            else:
-                chunk = resp.get("list", [])
-                page_info = resp.get("pageInfo", {})
-            rows.extend(chunk)
-            is_last = page_info.get("isLastPage", len(chunk) < PAGE_LIMIT)
-            if is_last or not chunk:
-                break
-            offset = page_info.get("offset", offset + PAGE_LIMIT)
-        return rows
-
 # ---------------------------------------------------------------- раскладка
-def flat(row):
-    return row.get("fields", row)
-
-def num(v):
-    return v if isinstance(v, (int, float)) else 0.0
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--report-date", default=None,
@@ -178,12 +93,12 @@ def main():
               os.environ.get("NOCODB_BASE", "Demo-Portal"))
     if not nc.base_url or not nc.token:
         raise SystemExit("ERROR: env NOCODB_URL / NOCODB_TOKEN not set")
-    nc.connect()
+    nc.connect(list(TABLE_TITLES.values()))
 
     # --- индекс истории снапшотов: report_date -> {trigger_source: [строки]} ---
     history = {}
     for r in nc.list_rows(TABLE_TITLES["statement"]):
-        f = flat(r)
+        f = fields_of(r)
         rd = (f.get("report_date") or "")[:10]
         if rd:
             history.setdefault(rd, {}).setdefault(
@@ -217,7 +132,7 @@ def main():
     # --- справочник условий ---
     terms = {}
     for r in nc.list_rows(TABLE_TITLES["terms"]):
-        f = flat(r)
+        f = fields_of(r)
         if f.get("active", True):
             terms[(f.get("object_name") or "").strip()] = f
     if not terms:

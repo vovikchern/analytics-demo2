@@ -27,7 +27,7 @@ import sys
 from datetime import date
 
 import auth
-from auth import Noco, ok, err, fields_of, row_id_of
+from common import Noco, ok, err, fields_of, row_id_of, norm, num
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 GENERATE_SCRIPT = os.path.join(SCRIPT_DIR, "generate_excel_reo_v1.0.py")
@@ -67,15 +67,7 @@ METRIC_FIELDS = ("advance_money", "advance_cession", "works_paid",
                  "closed_advance", "realization", "bg_retention")
 
 
-def norm(s):
-    return (s or "").lower().replace(".", "").replace(" ", "").replace("\u00a0", "")
-
-
 BG_OBJECT_BY_NORM = {norm(k): v for k, v in BG_OBJECT_BY_CONTRACT.items()}
-
-
-def num(v):
-    return v if isinstance(v, (int, float)) else 0.0
 
 
 def max_allowed_report_date():
@@ -419,7 +411,7 @@ def main():
         requested = (payload.get("date") or "").strip()
 
         nc = Noco()
-        nc.connect()
+        nc.connect(list(TABLE_TITLES.values()))
 
         # --- авторизация: токен + роль (проверка НА СЕРВЕРЕ) ---
         rid, uf = auth._by_token(nc, token)

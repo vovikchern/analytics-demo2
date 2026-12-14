@@ -1092,6 +1092,12 @@
             loadReo(null);
         }
 
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[ch]));
+        }
+
         function reoSetInfo(html) {
             document.getElementById('reoDateInfo').innerHTML = html;
         }
@@ -1101,7 +1107,7 @@
             document.getElementById('reoDateInfo').innerHTML = `
                 <div class="reo-progress">
                     <div class="reo-spinner"></div>
-                    <span class="reo-progress-text">${text}</span>
+                    <span class="reo-progress-text">${escapeHtml(text)}</span>
                     <div class="reo-progress-bar"><div class="reo-progress-fill"></div></div>
                 </div>`;
         }
@@ -1111,7 +1117,7 @@
             const result = await reoRequest({ format: 'dashboard', date: dateStr || undefined });
             if (result.status === 'error') {
                 if (result.code === 401) { handleLogout(); return; }
-                reoSetInfo('<span class="warn">❌ ' + (result.message || 'Ошибка загрузки') + '</span>');
+                reoSetInfo('<span class="warn">❌ ' + escapeHtml((result.message || 'Ошибка загрузки')) + '</span>');
                 return;
             }
             state.reo.meta = result.data.meta;
@@ -1142,7 +1148,7 @@
             if (meta.fallback) {
                 html += ' <span class="warn">(на выбранную дату ' + formatDateRU(meta.requested_date) + ' данных нет — показан ближайший снапшот)</span>';
             }
-            html += ' · снапшот: ' + ({ scheduled: 'плановый', backfill: 'восполнение истории', manual: 'ручной' }[meta.trigger_source] || meta.trigger_source);
+            html += ' · снапшот: ' + escapeHtml({ scheduled: 'плановый', backfill: 'восполнение истории', manual: 'ручной' }[meta.trigger_source] || meta.trigger_source);
             reoSetInfo(html);
         }
 
@@ -1253,7 +1259,7 @@
                 reoRequest({ action: 'fetch', date: dlg.date }).then(res => {
                     if (res.status === 'error') {
                         if (res.code === 401) { handleLogout(); return; }
-                        reoSetInfo('<span class="warn">❌ ' + (res.message || 'Ошибка подгрузки') + '</span>');
+                        reoSetInfo('<span class="warn">❌ ' + escapeHtml((res.message || 'Ошибка подгрузки')) + '</span>');
                         return;
                     }
                     dlg.cb(dlg.date);
@@ -1302,7 +1308,7 @@
             const paySub = payParts.map(p =>
                 `<div class="kpi-sub"><span>${p[0]}</span><b>${formatCurrency(p[1] || 0)}</b></div>`).join('');
             const cards = [
-                { icon: '📅', label: node ? ('Выбрано: ' + node.name) : 'Данные актуальны на', value: node ? '' : formatDateRU(d.kpi.data_date) },
+                { icon: '📅', label: node ? ('Выбрано: ' + escapeHtml(node.name)) : 'Данные актуальны на', value: node ? '' : formatDateRU(d.kpi.data_date) },
                 { icon: '💰', label: 'Стоимость договоров', value: formatCurrency(cost) },
                 { icon: '�', label: 'Сдано работ заказчику', value: formatCurrency(m.realization) },
                 { icon: '📥', label: 'Получено оплат', value: formatCurrency(m.received), sub: paySub },
@@ -1374,7 +1380,7 @@
                 const n = r.node;
                 const m = n.metrics || {};
                 const tw = r.hasKids
-                    ? `<span class="tw" title="${r.isOpen ? 'Свернуть' : 'Развернуть'}" onclick="event.stopPropagation(); reoToggle('${n.name.replace(/'/g, "\\'")}')">${r.isOpen ? '▾' : '▸'}</span>`
+                    ? `<span class="tw" title="${r.isOpen ? 'Свернуть' : 'Развернуть'}" data-name="${escapeHtml(n.name)}" onclick="event.stopPropagation(); reoToggle(this.dataset.name)">${r.isOpen ? '▾' : '▸'}</span>`
                     : '<span class="tw empty"></span>';
                 const exec = reoNodeExec(n);
                 const done = reoNodeCompleted(n);
@@ -1382,8 +1388,8 @@
                     ? `<span class="reo-exec-ok" title="Объект завершён${exec !== null ? ' — по договору освоено ' + exec.toFixed(1) + '%' : ''}">✓ завершён</span>`
                     : (exec === null ? '—' : `<span class="${exec >= 50 ? 'reo-exec-ok' : (exec >= 20 ? 'reo-exec-mid' : 'reo-exec-low')}">${exec.toFixed(1)}%</span>`);
                 const icon = r.level === 1 ? '📍' : (r.hasKids ? '📄' : '🏗️');
-                html += `<tr class="lvl${r.level} ${state.reo.selected === n ? 'selected' : ''}" onclick="reoSelectNode(this, ${r.level})" data-node='${JSON.stringify(n).replace(/'/g, '&#39;')}'>
-                    <td>${tw}${icon} ${n.name}</td>
+                html += `<tr class="lvl${r.level} ${state.reo.selected === n ? 'selected' : ''}" onclick="reoSelectNode(this, ${r.level})" data-node="${escapeHtml(JSON.stringify(n))}">
+                    <td>${tw}${icon} ${escapeHtml(n.name)}</td>
                     <td class="num">${n.cost !== undefined && n.cost !== null ? fmt(n.cost) : (r.hasKids ? fmt(reoNodeCost(n)) : '—')}</td>
                     <td class="num">${fmt(m.realization || 0)}</td>
                     <td class="num">${fmt(m.received || 0)}</td>
@@ -1450,9 +1456,9 @@
             state.reo.path.forEach((n, i) => {
                 html += ' <span class="sep">›</span> ';
                 if (i === state.reo.path.length - 1) {
-                    html += `<span class="current">${n.name}</span>`;
+                    html += `<span class="current">${escapeHtml(n.name)}</span>`;
                 } else {
-                    html += `<a onclick="reoSelectByName('${n.name.replace(/'/g, "\\'")}')">${n.name}</a>`;
+                    html += `<a data-name="${escapeHtml(n.name)}" onclick="reoSelectByName(this.dataset.name)">${escapeHtml(n.name)}</a>`;
                 }
             });
             el.innerHTML = html;
@@ -1679,7 +1685,7 @@
                 const result = await reoRequest({ format: 'excel', date: finalDate });
                 if (result.status === 'error') {
                     if (result.code === 401) { handleLogout(); return; }
-                    reoSetInfo('<span class="warn">❌ ' + (result.message || 'Ошибка формирования') + '</span>');
+                    reoSetInfo('<span class="warn">❌ ' + escapeHtml((result.message || 'Ошибка формирования')) + '</span>');
                     return;
                 }
                 const ex = result.data.excel;
@@ -1693,7 +1699,7 @@
                 a.download = ex.file_name;
                 a.click();
                 URL.revokeObjectURL(url);
-                reoSetInfo('✅ Файл <span class="actual">' + ex.file_name + '</span> скачан' + (ex.cached ? ' (из кэша)' : '') + '.');
+                reoSetInfo('✅ Файл <span class="actual">' + escapeHtml(ex.file_name) + '</span> скачан' + (ex.cached ? ' (из кэша)' : '') + '.');
             });
         }
 
@@ -1703,19 +1709,19 @@
             const res = await reoRequest({ action: 'terms_get' });
             if (res.status === 'error') {
                 if (res.code === 401) { handleLogout(); return; }
-                reoSetInfo('<span class="warn">❌ ' + (res.message || 'Ошибка загрузки') + '</span>');
+                reoSetInfo('<span class="warn">❌ ' + escapeHtml((res.message || 'Ошибка загрузки')) + '</span>');
                 return;
             }
             state.reo.terms = res.data.terms;
             const tb = document.querySelector('#reoTermsTable tbody');
             tb.innerHTML = state.reo.terms.map((t, i) => `
                 <tr>
-                    <td>${t.object_name}</td>
-                    <td style="font-size:0.8rem;">${t.contract_no || '—'}</td>
+                    <td>${escapeHtml(t.object_name)}</td>
+                    <td style="font-size:0.8rem;">${escapeHtml(t.contract_no || '—')}</td>
                     <td class="num"><input type="number" step="0.01" min="0" class="terms-input"
-                        id="termCost${i}" value="${t.contract_cost}" data-obj="${t.object_name.replace(/"/g, '&quot;')}"></td>
+                        id="termCost${i}" value="${escapeHtml(t.contract_cost)}" data-obj="${escapeHtml(t.object_name)}"></td>
                     <td class="num"><input type="number" step="0.01" min="0" max="1" class="terms-input"
-                        id="termLimit${i}" value="${t.advance_limit}"></td>
+                        id="termLimit${i}" value="${escapeHtml(t.advance_limit)}"></td>
                     <td class="num"><input type="checkbox" id="termDone${i}" ${t.completed ? 'checked' : ''}
                         title="Объект завершён — доля выполнения показывается как «✓ завершён»"></td>
                 </tr>`).join('');
@@ -1794,13 +1800,13 @@
             const tb = document.querySelector('#usersTable tbody');
             tb.innerHTML = res.data.users.map(u => `
                 <tr>
-                    <td style="font-size:0.8rem;">${u.email}</td>
-                    <td>${u.display_name || '—'}</td>
-                    <td><span class="status-badge status-work">${u.role}</span></td>
+                    <td style="font-size:0.8rem;">${escapeHtml(u.email)}</td>
+                    <td>${escapeHtml(u.display_name || '—')}</td>
+                    <td><span class="status-badge status-work">${escapeHtml(u.role)}</span></td>
                     <td>${u.active ? '<span class="status-badge status-ok">да</span>' : '<span class="status-badge status-alarm">нет</span>'}</td>
                     <td>${u.must_change_password ? '<span class="status-badge status-attention">ожидает</span>' : '—'}</td>
                     <td><button class="btn btn-small btn-icon" style="width:auto;"
-                        onclick="resetUserPassword('${u.email.replace(/'/g, "\\'")}')">🔑 Сбросить пароль</button></td>
+                        data-email="${escapeHtml(u.email)}" onclick="resetUserPassword(this.dataset.email)">🔑 Сбросить пароль</button></td>
                 </tr>`).join('');
             document.getElementById('newPasswordBox').style.display = 'none';
             document.getElementById('modalUsers').classList.add('active');
