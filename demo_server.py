@@ -20,6 +20,7 @@ import importlib.util
 import io
 import json
 import os
+import secrets
 import sys
 import uuid
 from datetime import datetime
@@ -139,14 +140,19 @@ def make_excel(actual_date):
 
 
 # ---------------------------------------------------------------- auth (in-memory)
+PASSWORD = "Demo1234!"
+MIN_PASSWORD_LEN = 6
+PWD_ALPHABET = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789"
 USERS = {
     u["email"]: u for u in [
-        {"email": "admin@demo.ru", "display_name": "Администратор", "role": "admin"},
-        {"email": "buh@demo.ru", "display_name": "Главный бухгалтер", "role": "accounting"},
-        {"email": "manager@demo.ru", "display_name": "Менеджер", "role": "management"},
+        {"email": "admin@demo.ru", "display_name": "Администратор", "role": "admin",
+         "password": PASSWORD, "must_change_password": False},
+        {"email": "buh@demo.ru", "display_name": "Главный бухгалтер", "role": "accounting",
+         "password": PASSWORD, "must_change_password": False},
+        {"email": "manager@demo.ru", "display_name": "Менеджер", "role": "management",
+         "password": PASSWORD, "must_change_password": False},
     ]
 }
-PASSWORD = "Demo1234!"
 SESSIONS = {}          # token -> email
 
 
@@ -156,13 +162,13 @@ def auth_handle(payload):
     if action == "login":
         email = (payload.get("email") or "").strip().lower()
         u = USERS.get(email)
-        if not u or payload.get("password") != PASSWORD:
+        if not u or payload.get("password") != u["password"]:
             return {"status": "error", "message": "Неверный email или пароль", "code": 401}
         token = str(uuid.uuid4())
         SESSIONS[token] = email
         return {"status": "success", "data": {
             "token": token, "role": u["role"], "display_name": u["display_name"],
-            "email": u["email"], "must_change_password": False}}
+            "email": u["email"], "must_change_password": bool(u.get("must_change_password"))}}
     if action == "check":
         email = SESSIONS.get(token)
         if not email:
@@ -170,18 +176,61 @@ def auth_handle(payload):
         u = USERS[email]
         return {"status": "success", "data": {
             "role": u["role"], "display_name": u["display_name"],
-            "email": u["email"], "must_change_password": False}}
+            "email": u["email"], "must_change_password": bool(u.get("must_change_password"))}}
     if action == "logout":
         SESSIONS.pop(token, None)
         return {"status": "success", "data": {"logged_out": True}}
+    if action == "change_password":
+        email = SESSIONS.get(token)
+        if not email:
+            return {"status": "error", "message": "Сессия недействительна", "code": 401}
+        old_password = payload.get("old_password") or ""
+        new_password = payload.get("new_password") or ""
+        u = USERS[email]
+        if old_password != u["password"]:
+            return {"status": "error", "message": "Текущий пароль указан неверно", "code": 401}
+        if len(new_password) < MIN_PASSWORD_LEN:
+            return {"status": "error",
+                    "message": f"Пароль должен быть не короче {MIN_PASSWORD_LEN} символов",
+                    "code": 400}
+        u["password"] = new_password
+        u["must_change_password"] = False
+        return {"status": "success", "data": {"changed": True, "email": u["email"]}}
     if action == "users_list":
         email = SESSIONS.get(token)
         if not email or USERS[email]["role"] != "admin":
             return {"status": "error", "message": "Только администратор", "code": 403}
         return {"status": "success", "data": {"users": [
             {"email": e, "display_name": u["display_name"], "role": u["role"],
-             "active": True, "must_change_password": False, "has_password": True}
+             "active": True,
+             "must_change_password": bool(u.get("must_change_password")),
+             "has_password": True}
             for e, u in sorted(USERS.items())]}}
+    if action == "set_password":
+        email = SESSIONS.get(token)
+        if not email or USERS[email]["role"] != "admin":
+            return {"status": "error", "message": "Только администратор может устанавливать пароли",
+                    "code": 403}
+        target = (payload.get("email") or "").strip().lower()
+        if not target or target not in USERS:
+            return {"status": "error", "message": f"Пользователь {target} не найден", "code": 404}
+        new_password = payload.get("new_password") or ""
+        generated = not new_password
+        if generated:
+            new_password = "".join(secrets.choice(PWD_ALPHABET) for _ in range(10))
+        elif len(new_password) < MIN_PASSWORD_LEN:
+            return {"status": "error",
+                    "message": f"Пароль должен быть не короче {MIN_PASSWORD_LEN} символов",
+                    "code": 400}
+        USERS[target]["password"] = new_password
+        USERS[target]["must_change_password"] = True
+        # принудительный разлогин: все сессии пользователя удаляются
+        for tok in [t for t, e in SESSIONS.items() if e == target]:
+            SESSIONS.pop(tok, None)
+        data = {"email": target, "must_change_password": True, "generated": generated}
+        if generated:
+            data["password"] = new_password
+        return {"status": "success", "data": data}
     return {"status": "error", "message": f"Неизвестное действие: {action}", "code": 400}
 
 
@@ -262,6 +311,9 @@ class Handler(BaseHTTPRequestHandler):
             return self._static("index.html", "text/html; charset=utf-8")
         if path == "/logo.svg":
             return self._static("logo.svg", "image/svg+xml")
+        if path == "/vendor/chart.umd.min.js":
+            return self._static(os.path.join("vendor", "chart.umd.min.js"),
+                                "application/javascript; charset=utf-8")
         return self._send(404, {"error": "not found"})
 
     def _static(self, name, ctype):

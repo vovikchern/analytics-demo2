@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Аналитика — СтройИнжиниринг</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-gradient: linear-gradient(135deg, #146b3a 0%, #1a8a6a 35%, #1a7aae 70%, #1a5a9e 100%);
@@ -24,13 +23,13 @@
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Montserrat', sans-serif; background: var(--bg-gradient); color: var(--text-primary); min-height: 100vh; display: flex; flex-direction: column; }
+        body { font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif; background: var(--bg-gradient); color: var(--text-primary); min-height: 100vh; display: flex; flex-direction: column; }
 
         .header { background: var(--glass-bg); backdrop-filter: blur(16px); border-bottom: 1px solid var(--glass-border); padding: 0 2rem; height: 70px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 1000; }
         .header-left { display: flex; align-items: center; gap: 2rem; }
         .logo { height: 40px; width: auto; display: flex; align-items: center; }
         .logo img { height: 40px; width: auto; }
-        .report-selector, .role-selector { background: rgba(255, 255, 255, 0.1); border: 1px solid var(--glass-border); color: var(--text-primary); padding: 0.5rem 1rem; border-radius: 8px; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; cursor: pointer; outline: none; }
+        .report-selector, .role-selector { background: rgba(255, 255, 255, 0.1); border: 1px solid var(--glass-border); color: var(--text-primary); padding: 0.5rem 1rem; border-radius: 8px; font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif; font-size: 0.9rem; cursor: pointer; outline: none; }
         .report-selector { min-width: 200px; }
         .role-selector { padding: 0.3rem 0.8rem; font-size: 0.85rem; }
         .report-selector option, .role-selector option { background: #1a2a24; color: white; }
@@ -77,7 +76,7 @@
         .file-status.success { background: rgba(74, 222, 128, 0.1); border: 1px solid var(--accent-green); color: var(--accent-green); }
         .file-status.warning { background: rgba(245, 158, 11, 0.1); border: 1px solid var(--warning-orange); color: var(--warning-orange); }
 
-        .btn { padding: 0.875rem 1.5rem; border: none; border-radius: 8px; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; }
+        .btn { padding: 0.875rem 1.5rem; border: none; border-radius: 8px; font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; width: 100%; }
         .btn-primary { background: var(--accent-blue); color: #0f172a; }
         .btn-primary:hover:not(:disabled) { opacity: 0.9; transform: translateY(-1px); }
         .btn-primary:disabled { background: rgba(255, 255, 255, 0.1); color: var(--text-secondary); cursor: not-allowed; }
@@ -128,7 +127,7 @@
         .tabs-container { margin-top: 1.5rem; display: none; }
         .tabs-container.active { display: block; }
         .tabs-header { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 2px solid rgba(74, 222, 128, 0.2); }
-        .tab-button { background: transparent; border: none; color: var(--text-secondary); padding: 0.75rem 1.5rem; cursor: pointer; font-family: 'Montserrat', sans-serif; font-weight: 500; border-bottom: 2px solid transparent; transition: all 0.3s; margin-bottom: -2px; }
+        .tab-button { background: transparent; border: none; color: var(--text-secondary); padding: 0.75rem 1.5rem; cursor: pointer; font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif; font-weight: 500; border-bottom: 2px solid transparent; transition: all 0.3s; margin-bottom: -2px; }
         .tab-button:hover { color: var(--accent-green); }
         .tab-button.active { color: var(--accent-green); border-bottom-color: var(--accent-green); }
         .tab-content { display: none; }
@@ -149,7 +148,7 @@
         .status-alarm { background: rgba(239, 68, 68, 0.2); color: var(--danger-red); }
         .adjustment-indicator { color: var(--accent-blue); margin-left: 0.3rem; cursor: help; }
 
-        .download-button { background: linear-gradient(135deg, #f0af42, #f97316); border: none; color: #0a0f0d; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer; font-family: 'Montserrat', sans-serif; font-weight: 600; margin-bottom: 1rem; transition: all 0.3s; display: inline-flex; align-items: center; gap: 0.5rem; }
+        .download-button { background: linear-gradient(135deg, #f0af42, #f97316); border: none; color: #0a0f0d; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer; font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif; font-weight: 600; margin-bottom: 1rem; transition: all 0.3s; display: inline-flex; align-items: center; gap: 0.5rem; }
         .download-button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(240, 175, 66, 0.3); }
 
         @media (max-width: 768px) {
@@ -185,7 +184,7 @@
         .modal-title { font-size: 1.2rem; font-weight: 600; margin-bottom: 1.5rem; color: var(--text-primary); }
         .modal-field { margin-bottom: 1.25rem; }
         .modal-label { display: block; font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 0.5rem; font-weight: 500; }
-        .modal-input, .modal-textarea, .modal-select { width: 100%; padding: 0.75rem; border: 1px solid var(--glass-border); border-radius: 8px; background: rgba(255, 255, 255, 0.05); color: var(--text-primary); font-family: 'Montserrat', sans-serif; font-size: 0.9rem; }
+        .modal-input, .modal-textarea, .modal-select { width: 100%; padding: 0.75rem; border: 1px solid var(--glass-border); border-radius: 8px; background: rgba(255, 255, 255, 0.05); color: var(--text-primary); font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif; font-size: 0.9rem; }
         .modal-textarea { min-height: 80px; resize: vertical; }
         .modal-actions { display: flex; gap: 1rem; margin-top: 1.5rem; }
         .modal-actions .btn { flex: 1; }
@@ -239,7 +238,7 @@
             color: var(--text-primary);
             padding: 0.5rem 1rem;
             border-radius: 8px;
-            font-family: 'Montserrat', sans-serif;
+            font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
             font-size: 0.85rem;
             cursor: pointer;
             outline: none;
@@ -367,7 +366,7 @@
             padding: 0.5rem 1rem;
             border-radius: 8px;
             cursor: pointer;
-            font-family: 'Montserrat', sans-serif;
+            font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
             font-size: 0.85rem;
             font-weight: 600;
             transition: all 0.2s;
@@ -395,7 +394,7 @@
             padding: 0.45rem 0.9rem;
             border-radius: 8px;
             cursor: pointer;
-            font-family: 'Montserrat', sans-serif;
+            font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
             font-size: 0.8rem;
             font-weight: 500;
             transition: all 0.2s;
@@ -433,7 +432,7 @@
             border: 1px solid var(--glass-border);
             background: rgba(255, 255, 255, 0.05);
             color: var(--text-primary);
-            font-family: 'Montserrat', sans-serif;
+            font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
             font-size: 0.9rem;
             outline: none;
         }
@@ -464,7 +463,7 @@
         .reo-date-input {
             background: rgba(255, 255, 255, 0.08); border: 1px solid var(--glass-border);
             color: var(--text-primary); padding: 0.5rem 0.9rem; border-radius: 8px;
-            font-family: 'Montserrat', sans-serif; font-size: 0.9rem; outline: none;
+            font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif; font-size: 0.9rem; outline: none;
             color-scheme: dark;
         }
         .reo-date-info { font-size: 0.85rem; color: var(--text-secondary); flex: 1; min-width: 260px; }
@@ -542,7 +541,7 @@
             width: 100%; min-width: 130px; padding: 0.4rem 0.6rem;
             border-radius: 6px; border: 1px solid var(--glass-border);
             background: rgba(255, 255, 255, 0.06); color: var(--text-primary);
-            font-family: 'Montserrat', sans-serif; font-size: 0.85rem;
+            font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif; font-size: 0.85rem;
             text-align: right; outline: none;
         }
         .terms-input:focus { border-color: var(--accent-blue); }
@@ -631,8 +630,7 @@
         <div class="header-right">
             <select id="reportSelect" class="report-selector" onchange="changeReport()">
                 <option value="">Выберите отчёт...</option>
-                <option value="osv_6002">Анализ ОСВ 60.02</option>
-                <option value="reo" style="display:none;">Демо-аналитика</option>
+                <option value="reo">Демо-аналитика</option>
             </select>
             <div class="admin-sandbox" id="adminSandbox" style="display:none;">
                 <span class="sandbox-label">SANDBOX:</span>
@@ -657,62 +655,6 @@
     <main class="main-container">
         <div id="workspace"></div>
     </main>
-
-    <div id="modalManager" class="modal-overlay">
-        <div class="modal">
-            <h3 class="modal-title">✏️ Изменить менеджера</h3>
-            <div class="modal-field">
-                <label class="modal-label">Контрагент</label>
-                <input type="text" id="modalContractor" class="modal-input" readonly>
-            </div>
-            <div class="modal-field">
-                <label class="modal-label">Документ</label>
-                <input type="text" id="modalDocument" class="modal-input" readonly>
-            </div>
-            <div class="modal-field">
-                <label class="modal-label">Новый менеджер</label>
-                <input type="text" id="modalManagerName" class="modal-input" placeholder="Введите ФИО менеджера">
-            </div>
-            <div class="modal-field">
-                <label class="modal-label">Причина изменения</label>
-                <textarea id="modalManagerReason" class="modal-textarea" placeholder="Укажите причину изменения менеджера"></textarea>
-            </div>
-            <div class="modal-actions">
-                <button class="btn btn-secondary" onclick="closeModal('modalManager')">Отмена</button>
-                <button class="btn btn-primary" onclick="saveManagerAdjustment()">Сохранить</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="modalDelivery" class="modal-overlay">
-        <div class="modal">
-            <h3 class="modal-title">📅 Изменить срок поставки</h3>
-            <div class="modal-field">
-                <label class="modal-label">Контрагент</label>
-                <input type="text" id="modalDeliveryContractor" class="modal-input" readonly>
-            </div>
-            <div class="modal-field">
-                <label class="modal-label">Документ</label>
-                <input type="text" id="modalDeliveryDocument" class="modal-input" readonly>
-            </div>
-            <div class="modal-field">
-                <label class="modal-label">Текущий срок (дней)</label>
-                <input type="number" id="modalCurrentTerm" class="modal-input" readonly>
-            </div>
-            <div class="modal-field">
-                <label class="modal-label">Новый срок (дней)</label>
-                <input type="number" id="modalNewTerm" class="modal-input" placeholder="Введите новый срок в днях" min="1">
-            </div>
-            <div class="modal-field">
-                <label class="modal-label">Причина изменения</label>
-                <textarea id="modalDeliveryReason" class="modal-textarea" placeholder="Укажите причину изменения срока"></textarea>
-            </div>
-            <div class="modal-actions">
-                <button class="btn btn-secondary" onclick="closeModal('modalDelivery')">Отмена</button>
-                <button class="btn btn-primary" onclick="saveDeliveryAdjustment()">Сохранить</button>
-            </div>
-        </div>
-    </div>
 
     <!-- ✅ АВТОРИЗАЦИЯ: экран входа -->
     <div id="loginOverlay" class="login-overlay">
@@ -885,37 +827,21 @@
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="vendor/chart.umd.min.js"></script>
 
     <script>
         const state = {
             report: null,
             role: 'admin',
-            user: null,
-            uploadedFile: null,
-            isProcessing: false,
-            lastUploadTime: null,
-            lastEtlStats: null,
-            reportData: null,
-            currentAdjustmentRow: null,
-            errorLogData: null,
-            errorLogFilters: {
-                errorType: 'all',
-                resolved: 'all',
-                workflow: 'all'
-            }
+            user: null
         };
 
-        // ✅ ГЛОБАЛЬНЫЙ КОНТЕЙНЕР ДЛЯ ДАННЫХ STAGING
-        window.stagedFile = null;
-
         const reports = [
-            { value: 'osv_6002', label: 'Анализ ОСВ 60.02' },
             { value: 'reo', label: 'Демо-аналитика', roles: ['management', 'accounting', 'admin'] }
         ];
 
         // ✅ АВТОРИЗАЦИЯ: логин/проверка/смена пароля/выход через [DEV]_IN_Auth
-        const API_BASE = 'http://127.0.0.1:8000/webhook';
+        const API_BASE = window.location.origin + '/webhook';
 
         async function authRequest(payload) {
             const response = await fetch(API_BASE + '/auth', {
@@ -962,15 +888,14 @@
                 openChangePassword(true);
             }
             syncReportOptions();
-            if (state.report === 'reo' && !reoVisible()) {
+            if (reoVisible()) {
+                state.report = 'reo';
+                document.getElementById('reportSelect').value = 'reo';
+            } else {
                 state.report = null;
-                localStorage.removeItem('selectedReport');
                 document.getElementById('reportSelect').value = '';
             }
             renderWorkspace();
-            if (state.report) {
-                fetchUploadStatus();
-            }
         }
 
         async function initAuth() {
@@ -1897,12 +1822,6 @@
             // (флаги обновятся при следующем открытии панели)
         }
 
-        function getExpectedReportDate() {
-            const yesterday = new Date();
-            yesterday.setDate(yesterday.getDate() - 1);
-            return yesterday.toISOString().split('T')[0];
-        }
-
         function formatDateRU(dateString) {
             const date = new Date(dateString);
             const day = date.getDate().toString().padStart(2, '0');
@@ -1919,1269 +1838,38 @@
                 localStorage.removeItem('selectedReport');
             }
             renderWorkspace();
-            if (state.report) {
-                fetchUploadStatus();
-            }
         }
 
         function changeRole() {
             state.role = document.getElementById('roleSelect').value;
             localStorage.setItem('selectedRole', state.role);
             renderWorkspace();
-            
-            // ✅ Если переключились на admin и выбран отчет - загружаем журнал ошибок
-            if (state.role === 'admin' && state.report) {
-                fetchErrorLog();
-            }
-        }
-
-        async function fetchUploadStatus() {
-            try {
-                const response = await fetch('http://127.0.0.1:8000/webhook/get-last-upload', {
-                    method: 'POST'
-                });
-                if (!response.ok) {
-                    throw new Error('Ошибка получения статуса загрузки');
-                }
-                const result = await response.json();
-                if (result.status === 'success' && result.data) {
-                    state.lastUploadTime = new Date(result.data.last_upload).getTime();
-                    state.lastEtlStats = {
-                        rows_processed: result.data.rows_processed
-                    };
-                } else {
-                    state.lastUploadTime = null;
-                    state.lastEtlStats = null;
-                }
-                updateReportZone();
-            } catch (error) {
-                console.error('Fetch upload status error:', error);
-                state.lastUploadTime = null;
-                updateReportZone();
-            }
-        }
-
-        // ✅ НОВАЯ ФУНКЦИЯ: Получение журнала ошибок
-        async function fetchErrorLog() {
-            try {
-                const response = await fetch('http://127.0.0.1:8000/webhook/admin-error-log', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        limit: 50,
-                        offset: 0,
-                        requestedBy: 'admin'
-                    })
-                });
-
-                if (!response.ok) {
-                    throw new Error('Ошибка получения журнала ошибок');
-                }
-
-                const result = await response.json();
-
-                if (result.status === 'success' && result.data) {
-                    state.errorLogData = result.data;
-                    renderErrorLog();
-                } else {
-                    console.error('Error log response:', result);
-                }
-            } catch (error) {
-                console.error('Fetch error log error:', error);
-            }
-        }
-
-        // ✅ НОВАЯ ФУНКЦИЯ: Рендеринг журнала ошибок
-        function renderErrorLog() {
-            const container = document.getElementById('errorLogContent');
-            if (!container) return;
-
-            if (!state.errorLogData || !state.errorLogData.errors) {
-                container.innerHTML = '<div style="text-align: center; padding: 2rem; color: var(--text-secondary);">Нет данных для отображения</div>';
-                return;
-            }
-
-            const errors = state.errorLogData.errors;
-            
-            // ✅ Применяем фильтры
-            let filteredErrors = errors;
-            
-            if (state.errorLogFilters.errorType !== 'all') {
-                filteredErrors = filteredErrors.filter(e => e.error_type === state.errorLogFilters.errorType);
-            }
-            
-            if (state.errorLogFilters.resolved !== 'all') {
-                const resolvedFilter = state.errorLogFilters.resolved === 'true';
-                filteredErrors = filteredErrors.filter(e => e.resolved === resolvedFilter);
-            }
-            
-            if (state.errorLogFilters.workflow !== 'all') {
-                filteredErrors = filteredErrors.filter(e => e.workflow_name === state.errorLogFilters.workflow);
-            }
-
-            // ✅ Статистика
-            const totalErrors = errors.length;
-            const unresolvedCount = errors.filter(e => !e.resolved).length;
-            const resolvedCount = errors.filter(e => e.resolved).length;
-            const retryableCount = errors.filter(e => e.error_type === 'retryable').length;
-
-            // ✅ Уникальные воркфлоу для фильтра
-            const uniqueWorkflows = [...new Set(errors.map(e => e.workflow_name))];
-
-            // ✅ HTML статистики
-            const statsHTML = `
-                <div class="error-stats">
-                    <div class="error-stat-card total">
-                        <div class="error-stat-value">${totalErrors}</div>
-                        <div class="error-stat-label">Всего ошибок</div>
-                    </div>
-                    <div class="error-stat-card unresolved">
-                        <div class="error-stat-value">${unresolvedCount}</div>
-                        <div class="error-stat-label">Нерешённые</div>
-                    </div>
-                    <div class="error-stat-card resolved">
-                        <div class="error-stat-value">${resolvedCount}</div>
-                        <div class="error-stat-label">Решённые</div>
-                    </div>
-                    <div class="error-stat-card retryable">
-                        <div class="error-stat-value">${retryableCount}</div>
-                        <div class="error-stat-label">Retryable</div>
-                    </div>
-                </div>
-            `;
-
-            // ✅ HTML фильтров
-            const filtersHTML = `
-                <div class="error-log-filters">
-                    <select class="filter-select" onchange="filterErrorLog('errorType', this.value)">
-                        <option value="all">Все типы ошибок</option>
-                        <option value="retryable" ${state.errorLogFilters.errorType === 'retryable' ? 'selected' : ''}>Retryable</option>
-                        <option value="permanent" ${state.errorLogFilters.errorType === 'permanent' ? 'selected' : ''}>Permanent</option>
-                        <option value="validation" ${state.errorLogFilters.errorType === 'validation' ? 'selected' : ''}>Validation</option>
-                        <option value="unknown" ${state.errorLogFilters.errorType === 'unknown' ? 'selected' : ''}>Unknown</option>
-                    </select>
-                    <select class="filter-select" onchange="filterErrorLog('resolved', this.value)">
-                        <option value="all">Все статусы</option>
-                        <option value="false" ${state.errorLogFilters.resolved === 'false' ? 'selected' : ''}>Нерешённые</option>
-                        <option value="true" ${state.errorLogFilters.resolved === 'true' ? 'selected' : ''}>Решённые</option>
-                    </select>
-                    <select class="filter-select" onchange="filterErrorLog('workflow', this.value)">
-                        <option value="all">Все воркфлоу</option>
-                        ${uniqueWorkflows.map(w => `<option value="${w}" ${state.errorLogFilters.workflow === w ? 'selected' : ''}>${w}</option>`).join('')}
-                    </select>
-                </div>
-            `;
-
-            // ✅ HTML таблицы
-            const tableHTML = filteredErrors.length > 0 ? `
-                <div class="table-wrapper">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th style="width: 12%;">Время</th>
-                                <th style="width: 18%;">Воркфлоу</th>
-                                <th style="width: 12%;">Шаг</th>
-                                <th style="width: 10%;">Тип</th>
-                                <th style="width: 25%;">Сообщение</th>
-                                <th style="width: 8%;">Попытки</th>
-                                <th style="width: 8%;">Кто</th>
-                                <th style="width: 7%;">Статус</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${filteredErrors.map(error => `
-                                <tr>
-                                    <td class="error-timestamp">${formatErrorTimestamp(error.timestamp)}</td>
-                                    <td style="font-size: 0.8rem;">${error.workflow_name || '-'}</td>
-                                    <td style="font-size: 0.8rem;">${error.step || '-'}</td>
-                                    <td>${renderErrorTypeBadge(error.error_type)}</td>
-                                    <td class="error-message-cell" title="${escapeHtml(error.error_message)}">${escapeHtml(error.error_message) || '-'}</td>
-                                    <td style="text-align: center;">${error.attempts_count || 1}</td>
-                                    <td style="font-size: 0.8rem;">${error.uploaded_by || '-'}</td>
-                                    <td>${renderResolvedBadge(error.resolved)}</td>
-                                </tr>
-                            `).join('')}
-                        </tbody>
-                    </table>
-                </div>
-            ` : '<div style="text-align: center; padding: 2rem; color: var(--text-secondary);">Нет ошибок по выбранным фильтрам</div>';
-
-            container.innerHTML = statsHTML + filtersHTML + tableHTML;
-        }
-
-        // ✅ НОВАЯ ФУНКЦИЯ: Фильтрация журнала ошибок
-        function filterErrorLog(filterType, value) {
-            state.errorLogFilters[filterType] = value;
-            renderErrorLog();
-        }
-
-        // ✅ НОВАЯ ФУНКЦИЯ: Форматирование времени ошибки
-        function formatErrorTimestamp(timestamp) {
-            if (!timestamp) return '-';
-            const date = new Date(timestamp);
-            return date.toLocaleString('ru-RU', {
-                day: '2-digit',
-                month: '2-digit',
-                hour: '2-digit',
-                minute: '2-digit'
-            });
-        }
-
-        // ✅ НОВАЯ ФУНКЦИЯ: Рендеринг бейджа типа ошибки
-        function renderErrorTypeBadge(errorType) {
-            const typeMap = {
-                'retryable': { class: 'error-type-retryable', label: 'Retry' },
-                'permanent': { class: 'error-type-permanent', label: 'Permanent' },
-                'validation': { class: 'error-type-validation', label: 'Validation' },
-                'unknown': { class: 'error-type-unknown', label: 'Unknown' }
-            };
-
-            const config = typeMap[errorType] || typeMap.unknown;
-            return `<span class="error-type-badge ${config.class}">${config.label}</span>`;
-        }
-
-        // ✅ НОВАЯ ФУНКЦИЯ: Рендеринг бейджа resolved
-        function renderResolvedBadge(resolved) {
-            if (resolved) {
-                return '<span class="resolved-badge resolved-true">✓ Решено</span>';
-            } else {
-                return '<span class="resolved-badge resolved-false">✗ Активно</span>';
-            }
-        }
-
-        // ✅ НОВАЯ ФУНКЦИЯ: Экранирование HTML
-        function escapeHtml(text) {
-            if (!text) return '';
-            const map = {
-                '&': '&amp;',
-                '<': '&lt;',
-                '>': '&gt;',
-                '"': '&quot;',
-                "'": '&#039;'
-            };
-            return text.replace(/[&<>"']/g, m => map[m]);
-        }
-
-        async function handleFileSelect(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            state.uploadedFile = file;
-            const fileInputButton = document.querySelector('.file-input-button');
-            fileInputButton.classList.add('has-file');
-
-            const match = file.name.match(/(\d{2})\.(\d{2})\.(\d{4})/);
-            const fileStatus = document.getElementById('fileStatus');
-
-            if (match) {
-                const fileDate = `${match[3]}-${match[2]}-${match[1]}`;
-                const expected = getExpectedReportDate();
-                if (fileDate !== expected) {
-                    fileStatus.className = 'file-status visible warning';
-                    fileStatus.innerHTML = `<span>⚠️</span><div><strong>${file.name}</strong><br>Дата в файле (${formatDateRU(fileDate)}) не совпадает с ожидаемой (${formatDateRU(expected)})</div>`;
-                } else {
-                    fileStatus.className = 'file-status visible success';
-                    fileStatus.innerHTML = `<span>✅</span><div><strong>${file.name}</strong><br>${(file.size / 1024 / 1024).toFixed(2)} MB • Загрузка...</div>`;
-                }
-            } else {
-                fileStatus.className = 'file-status visible warning';
-                fileStatus.innerHTML = `<span>⚠️</span><div><strong>${file.name}</strong><br>Не удалось определить дату отчета</div>`;
-            }
-
-            const result = await uploadStaging(file);
-
-            if (result) {
-                document.getElementById('btnUpdate').disabled = false;
-                fileStatus.innerHTML = `<span>✅</span><div><strong>${file.name}</strong><br>${(file.size / 1024 / 1024).toFixed(2)} MB • Готов к обработке</div>`;
-            } else {
-                document.getElementById('btnUpdate').disabled = true;
-                fileInputButton.classList.remove('has-file');
-            }
-        }
-
-        async function handleUpdate() {
-            if (!state.uploadedFile || state.isProcessing) return;
-
-            // ✅ ПРОВЕРКА: есть ли данные от Staging
-            if (!window.stagedFile) {
-                showError('Ошибка: данные Staging не найдены. Выберите файл заново.');
-                console.error('❌ window.stagedFile is null/undefined');
-                return;
-            }
-
-            if (!window.stagedFile.fileHash) {
-                showError('Ошибка: fileHash отсутствует. Выберите файл заново.');
-                console.error('❌ window.stagedFile.fileHash is missing:', window.stagedFile);
-                return;
-            }
-
-            state.isProcessing = true;
-            const btn = document.getElementById('btnUpdate');
-            const originalText = btn.innerHTML;
-            btn.disabled = true;
-            btn.innerHTML = '⏳ Обработка...';
-
-            try {
-                const result = await processOSV();
-
-                if (result && result.status === 'success' && result.data) {
-                    state.lastUploadTime = Date.now();
-                    state.lastEtlStats = result.data;
-
-                    const { rows_processed, rows_created, rows_updated, rows_deactivated } = result.data;
-                    showEtlStats({ rows_processed, rows_created, rows_updated, rows_deactivated });
-                    updateReportZone();
-                } else {
-                    document.getElementById('fileStatus').innerHTML = `<span>❌</span><div>${result?.message || 'Ошибка обработки данных'}</div>`;
-                    document.getElementById('fileStatus').className = 'file-status visible warning';
-                }
-            } catch (error) {
-                console.error('Update error:', error);
-                document.getElementById('fileStatus').innerHTML = '<span>❌</span><div>Ошибка соединения с сервером</div>';
-                document.getElementById('fileStatus').className = 'file-status visible warning';
-            } finally {
-                state.isProcessing = false;
-                btn.disabled = false;
-                btn.innerHTML = originalText;
-            }
-        }
-
-        function showEtlStats({ rows_processed, rows_created, rows_updated, rows_deactivated }) {
-            const fileStatus = document.getElementById('fileStatus');
-
-            const summaryText = `✅ Данные успешно обновлены! Обработано строк: ${rows_processed}`;
-
-            const statsHTML = `
-                <div class="etl-stats-grid">
-                    <div class="etl-stat-card processed">
-                        <div class="etl-stat-icon">📊</div>
-                        <div class="etl-stat-value">${rows_processed}</div>
-                        <div class="etl-stat-label">Обработано</div>
-                    </div>
-                    <div class="etl-stat-card created">
-                        <div class="etl-stat-icon">✨</div>
-                        <div class="etl-stat-value">${rows_created}</div>
-                        <div class="etl-stat-label">Создано</div>
-                    </div>
-                    <div class="etl-stat-card updated">
-                        <div class="etl-stat-icon">🔄</div>
-                        <div class="etl-stat-value">${rows_updated}</div>
-                        <div class="etl-stat-label">Обновлено</div>
-                    </div>
-                    <div class="etl-stat-card deactivated">
-                        <div class="etl-stat-icon">🗑️</div>
-                        <div class="etl-stat-value">${rows_deactivated}</div>
-                        <div class="etl-stat-label">Дезактивировано</div>
-                    </div>
-                </div>
-            `;
-
-            fileStatus.className = 'file-status visible success';
-            fileStatus.style.flexDirection = 'column';
-            fileStatus.style.alignItems = 'stretch';
-            fileStatus.innerHTML = `
-                <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;">
-                    <span style="font-size: 1.2rem;">✅</span>
-                    <div style="flex: 1;">${summaryText}</div>
-                </div>
-                ${statsHTML}
-            `;
-        }
-
-        // ✅ ИСПРАВЛЕННАЯ ФУНКЦИЯ: универсальный парсинг ответа Staging
-        async function uploadStaging(file) {
-            if (!file) {
-                showError('Файл не выбран');
-                return null;
-            }
-
-            showSpinner('Загрузка файла...');
-
-            try {
-                const formData = new FormData();
-                formData.append('file', file);
-                formData.append('uploaded_by', 'accounting_user');
-
-                const response = await fetch('http://127.0.0.1:8000/webhook/upload-staging', {
-                    method: 'POST',
-                    body: formData
-                });
-
-                const rawData = await response.json();
-
-                // ✅ ЛОГИРОВАНИЕ: что пришло от Staging
-                console.log('🔍 Staging raw response:', rawData);
-
-                hideSpinner();
-
-                if (!response.ok) {
-                    if (response.status === 409) {
-                        showError('Этот файл уже загружен ранее');
-                    } else if (response.status === 400) {
-                        showError(rawData.message || 'Неверный формат файла');
-                    } else {
-                        showError(rawData.message || 'Ошибка загрузки файла');
-                    }
-                    return null;
-                }
-
-                // ✅ УНИВЕРСАЛЬНЫЙ ПАРСИНГ: поддерживаем оба формата
-                // Формат 1: { fileName, fileHash, fileSize }
-                // Формат 2: { status: 'success', data: { fileName, fileHash, fileSize } }
-                let fileName = null;
-                let fileHash = null;
-                let fileSize = null;
-
-                if (rawData.data && typeof rawData.data === 'object') {
-                    // Формат 2: данные в rawData.data
-                    fileName = rawData.data.fileName || rawData.data.filename || null;
-                    fileHash = rawData.data.fileHash || rawData.data.file_hash || null;
-                    fileSize = rawData.data.fileSize || rawData.data.file_size || null;
-                    console.log('📦 Используем формат: rawData.data');
-                } else {
-                    // Формат 1: данные в корне rawData
-                    fileName = rawData.fileName || rawData.filename || null;
-                    fileHash = rawData.fileHash || rawData.file_hash || null;
-                    fileSize = rawData.fileSize || rawData.file_size || null;
-                    console.log('📦 Используем формат: rawData (корень)');
-                }
-
-                // ✅ ПРОВЕРКА: все ли поля на месте
-                if (!fileName || !fileHash) {
-                    console.error('❌ Staging вернул неполные данные:', { fileName, fileHash, fileSize });
-                    showError('Ошибка: сервер не вернул fileName или fileHash. Проверьте консоль.');
-                    return null;
-                }
-
-                // ✅ СОХРАНЕНИЕ в глобальный объект
-                window.stagedFile = {
-                    fileName: fileName,
-                    fileHash: fileHash,
-                    fileSize: fileSize
-                };
-
-                console.log('✅ window.stagedFile сохранён:', window.stagedFile);
-
-                showSuccess('Файл загружен: ' + file.name);
-                return rawData;
-
-            } catch (error) {
-                hideSpinner();
-                console.error('Upload error:', error);
-                showError('Ошибка соединения с сервером');
-                return null;
-            }
-        }
-
-        // ✅ ИСПРАВЛЕННАЯ ФУНКЦИЯ: с логированием payload
-        async function processOSV() {
-            if (!window.stagedFile) {
-                showError('Сначала выберите файл');
-                return null;
-            }
-
-            if (!window.stagedFile.fileHash) {
-                showError('Ошибка: fileHash отсутствует. Выберите файл заново.');
-                console.error('❌ window.stagedFile:', window.stagedFile);
-                return null;
-            }
-
-            try {
-                // ✅ ФОРМИРУЕМ payload и логируем
-                const payload = {
-                    fileHash: window.stagedFile.fileHash,
-                    fileName: window.stagedFile.fileName,
-                    uploaded_by: 'accounting_user'
-                };
-
-                console.log('🔍 Upload payload (что отправляем):', payload);
-                console.log('🔍 window.stagedFile (источник):', window.stagedFile);
-
-                const response = await fetch('http://127.0.0.1:8000/webhook/process-osv', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-
-                const data = await response.json();
-
-                // ✅ ЛОГИРОВАНИЕ: что пришло от Upload
-                console.log('🔍 Upload raw response:', data);
-
-                if (!response.ok) {
-                    if (response.status === 423) {
-                        showError('Файл уже обрабатывается. Подождите.');
-                    } else {
-                        showError(data.message || 'Ошибка обработки файла');
-                    }
-                    return null;
-                }
-
-                return data;
-
-            } catch (error) {
-                console.error('Process error:', error);
-                showError('Ошибка соединения с сервером');
-                return null;
-            }
-        }
-
-        function showSpinner(message = 'Загрузка...') {
-            const fileStatus = document.getElementById('fileStatus');
-            if (!fileStatus) return;
-            fileStatus.innerHTML = `<span>⏳</span><div>${message}</div>`;
-            fileStatus.className = 'file-status visible success';
-            fileStatus.style.flexDirection = '';
-        }
-
-        function hideSpinner() {}
-
-        function showError(message) {
-            const fileStatus = document.getElementById('fileStatus');
-            if (!fileStatus) return;
-            fileStatus.innerHTML = `<span>❌</span><div>${message}</div>`;
-            fileStatus.className = 'file-status visible warning';
-            fileStatus.style.flexDirection = '';
-        }
-
-        function showSuccess(message) {
-            const fileStatus = document.getElementById('fileStatus');
-            if (!fileStatus) return;
-            fileStatus.innerHTML = `<span>✅</span><div>${message}</div>`;
-            fileStatus.className = 'file-status visible success';
-            fileStatus.style.flexDirection = '';
-        }
-
-        async function fetchReport() {
-            const btn = event.target;
-            const originalText = btn.innerHTML;
-            btn.disabled = true;
-            btn.innerHTML = '⏳ Формирование...';
-
-            try {
-                const response = await fetch('http://127.0.0.1:8000/webhook/report-osv', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        format: 'all',
-                        user_role: state.role
-                    })
-                });
-
-                if (!response.ok) {
-                    throw new Error('Ошибка получения отчета');
-                }
-
-                const result = await response.json();
-
-                if (result.status !== 'success') {
-                    throw new Error(result.message || 'Ошибка формирования отчета');
-                }
-
-                state.reportData = result.data;
-                renderReportTabs(result.data);
-
-                if (result.data.dashboard) {
-                    renderDashboard(result.data.dashboard);
-                }
-
-            } catch (error) {
-                console.error('Fetch report error:', error);
-                alert('Ошибка: ' + error.message);
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = originalText;
-            }
-        }
-
-        function renderReportTabs(data) {
-            const tabsContainer = document.querySelector('.tabs-container');
-            if (!tabsContainer) return;
-
-            tabsContainer.classList.add('active');
-
-            if (data.records && data.records.length > 0) {
-                renderTable(data.records);
-            } else {
-                document.getElementById('tableContainer').innerHTML = '<div style="text-align: center; padding: 2rem; color: var(--text-secondary);">Нет данных для отображения</div>';
-            }
-        }
-
-        function renderTable(records) {
-            const isProcurement = state.role === 'procurement' || state.role === 'manager';
-
-            const tableHTML = `
-                <div class="table-wrapper">
-                    <table class="data-table">
-                        <thead>
-                            <tr>
-                                <th>Менеджер</th>
-                                <th>Контрагент</th>
-                                <th>Документ</th>
-                                <th>Дата оплаты</th>
-                                <th>Сумма</th>
-                                <th>Срок поставки</th>
-                                <th>Просрочка</th>
-                                <th>Статус</th>
-                                ${isProcurement ? '<th>Действия</th>' : ''}
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${records.map(record => `
-                                <tr>
-                                    <td>${record.manager || 'Не назначен'}${record.manager_adjusted ? '<span class="adjustment-indicator" title="Менеджер изменен">✏️</span>' : ''}</td>
-                                    <td>${record.contractor || '-'}</td>
-                                    <td>${record.document || '-'}</td>
-                                    <td>${formatDate(record.payment_date)}</td>
-                                    <td>${formatCurrency(record.amount_open)}</td>
-                                    <td>${record.delivery_term_days || 0} дн.${record.delivery_adjusted ? '<span class="adjustment-indicator" title="Срок изменен">✏️</span>' : ''}</td>
-                                    <td>${record.overdue_days || 0} дн.</td>
-                                    <td>${renderStatusBadge(record.status_group)}</td>
-                                    ${isProcurement ? `
-                                        <td>
-                                            <button class="btn btn-icon" onclick="openManagerModal('${record.unique_key}', '${record.contractor}', '${record.document}')" title="Изменить менеджера">✏️ Менеджер</button>
-                                            <button class="btn btn-icon" onclick="openDeliveryModal('${record.unique_key}', '${record.contractor}', '${record.document}', ${record.delivery_term_days || 0})" title="Изменить срок" style="margin-top: 0.3rem;">📅 Срок</button>
-                                        </td>
-                                    ` : ''}
-                                </tr>
-                            `).join('')}
-                        </tbody>
-                    </table>
-                </div>
-            `;
-
-            document.getElementById('tableContainer').innerHTML = tableHTML;
-        }
-
-        function formatDate(dateString) {
-            if (!dateString) return '-';
-            const date = new Date(dateString);
-            return date.toLocaleDateString('ru-RU');
-        }
-
-        function formatCurrency(amount) {
-            if (!amount) return '0 ₽';
-            return new Intl.NumberFormat('ru-RU', {
-                style: 'currency',
-                currency: 'RUB',
-                minimumFractionDigits: 2
-            }).format(amount);
-        }
-
-        function renderStatusBadge(status) {
-            const statusMap = {
-                'Ок': 'status-ok',
-                'В работе': 'status-work',
-                'Внимание': 'status-attention',
-                'Разобраться': 'status-resolve',
-                'Тревога': 'status-alarm'
-            };
-
-            const className = statusMap[status] || 'status-ok';
-            return `<span class="status-badge ${className}">${status || 'Ок'}</span>`;
-        }
-
-        function switchTab(tabName) {
-            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
-            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
-
-            event.target.classList.add('active');
-            document.getElementById(`tab-${tabName}`).classList.add('active');
-
-            if (tabName === 'dashboard' && state.reportData?.dashboard) {
-                renderDashboard(state.reportData.dashboard);
-            }
-            
-            // ✅ Если переключились на вкладку ошибок - обновляем данные
-            if (tabName === 'errors') {
-                fetchErrorLog();
-            }
-        }
-
-        function downloadExcel() {
-            if (!state.reportData || !state.reportData.excel) {
-                alert('Excel файл недоступен');
-                return;
-            }
-
-            const { fileData, fileName } = state.reportData.excel;
-
-            try {
-                const byteCharacters = atob(fileData);
-                const byteNumbers = new Array(byteCharacters.length);
-                for (let i = 0; i < byteCharacters.length; i++) {
-                    byteNumbers[i] = byteCharacters.charCodeAt(i);
-                }
-                const byteArray = new Uint8Array(byteNumbers);
-                const blob = new Blob([byteArray], {
-                    type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
-                });
-
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = fileName;
-                a.click();
-                URL.revokeObjectURL(url);
-
-            } catch (error) {
-                alert('Ошибка скачивания файла: ' + error.message);
-            }
-        }
-
-        function renderDashboard(dashboardData) {
-            if (!dashboardData) {
-                console.error('Нет данных для дашборда');
-                return;
-            }
-
-            const kpiAmount = document.getElementById('kpi-total-amount');
-            const kpiCount = document.getElementById('kpi-total-count');
-            const kpiOverdue = document.getElementById('kpi-avg-overdue');
-            const statusCanvas = document.getElementById('statusChart');
-            const managerCanvas = document.getElementById('managerChart');
-
-            if (!kpiAmount || !kpiCount || !kpiOverdue || !statusCanvas || !managerCanvas) {
-                console.log('Элементы дашборда не найдены в DOM');
-                return;
-            }
-
-            kpiAmount.textContent = formatCurrency(dashboardData.total_amount);
-            kpiCount.textContent = dashboardData.total_count;
-            kpiOverdue.textContent = dashboardData.avg_overdue_days + ' дн.';
-
-            const statusCtx = document.getElementById('statusChart').getContext('2d');
-            const statusLabels = Object.keys(dashboardData.by_status);
-            const statusData = statusLabels.map(s => dashboardData.by_status[s].amount);
-            const statusColors = ['#4ade80', '#38bdf8', '#f0af42', '#f97316', '#ef4444'];
-
-            if (window.statusChartInstance) {
-                window.statusChartInstance.destroy();
-            }
-
-            window.statusChartInstance = new Chart(statusCtx, {
-                type: 'doughnut',
-                data: {
-                    labels: statusLabels,
-                    datasets: [{
-                        data: statusData,
-                        backgroundColor: statusColors,
-                        borderWidth: 2,
-                        borderColor: 'rgba(8, 18, 14, 0.8)'
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: true,
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                            labels: {
-                                color: '#ffffff',
-                                font: { family: 'Montserrat', size: 12 },
-                                padding: 15
-                            }
-                        },
-                        tooltip: {
-                            callbacks: {
-                                label: function(context) {
-                                    const label = context.label || '';
-                                    const value = context.parsed || 0;
-                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
-                                    const percentage = ((value / total) * 100).toFixed(1);
-                                    return `${label}: ${formatCurrency(value)} (${percentage}%)`;
-                                }
-                            }
-                        }
-                    }
-                }
-            });
-
-            const managerCtx = document.getElementById('managerChart').getContext('2d');
-            const managerLabels = Object.keys(dashboardData.by_manager);
-            const managerData = managerLabels.map(m => dashboardData.by_manager[m].amount);
-
-            if (window.managerChartInstance) {
-                window.managerChartInstance.destroy();
-            }
-
-            window.managerChartInstance = new Chart(managerCtx, {
-                type: 'bar',
-                data: {
-                    labels: managerLabels,
-                    datasets: [{
-                        label: 'Сумма авансов',
-                        data: managerData,
-                        backgroundColor: '#38bdf8',
-                        borderColor: '#38bdf8',
-                        borderWidth: 1
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: true,
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            callbacks: {
-                                label: function(context) {
-                                    return formatCurrency(context.parsed.y);
-                                }
-                            }
-                        }
-                    },
-                    scales: {
-                        y: {
-                            beginAtZero: true,
-                            ticks: {
-                                color: '#ffffff',
-                                callback: function(value) { return formatCurrency(value); }
-                            },
-                            grid: { color: 'rgba(255, 255, 255, 0.1)' }
-                        },
-                        x: {
-                            ticks: { color: '#ffffff' },
-                            grid: { display: false }
-                        }
-                    }
-                }
-            });
-        }
-
-        function openManagerModal(uniqueKey, contractor, document) {
-            state.currentAdjustmentRow = { uniqueKey, type: 'manager' };
-            document.getElementById('modalContractor').value = contractor;
-            document.getElementById('modalDocument').value = document;
-            document.getElementById('modalManagerName').value = '';
-            document.getElementById('modalManagerReason').value = '';
-            document.getElementById('modalManager').classList.add('active');
-        }
-
-        function openDeliveryModal(uniqueKey, contractor, document, currentTerm) {
-            state.currentAdjustmentRow = { uniqueKey, type: 'delivery' };
-            document.getElementById('modalDeliveryContractor').value = contractor;
-            document.getElementById('modalDeliveryDocument').value = document;
-            document.getElementById('modalCurrentTerm').value = currentTerm;
-            document.getElementById('modalNewTerm').value = '';
-            document.getElementById('modalDeliveryReason').value = '';
-            document.getElementById('modalDelivery').classList.add('active');
         }
 
         function closeModal(modalId) {
             document.getElementById(modalId).classList.remove('active');
-            state.currentAdjustmentRow = null;
-        }
-
-        async function saveManagerAdjustment() {
-            const managerName = document.getElementById('modalManagerName').value.trim();
-            const reason = document.getElementById('modalManagerReason').value.trim();
-
-            if (!managerName) {
-                alert('Введите имя менеджера');
-                return;
-            }
-
-            if (!state.currentAdjustmentRow) {
-                alert('Ошибка: нет данных для сохранения');
-                return;
-            }
-
-            try {
-                const response = await fetch('http://127.0.0.1:8000/webhook/adjustment-manager', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        unique_key: state.currentAdjustmentRow.uniqueKey,
-                        manager_name: managerName,
-                        reason: reason,
-                        changed_by: 'procurement_user'
-                    })
-                });
-
-                const result = await response.json();
-
-                if (result.status === 'success') {
-                    closeModal('modalManager');
-                    alert('Менеджер успешно изменен');
-                    if (state.report) {
-                        fetchReport();
-                    }
-                } else {
-                    alert('Ошибка сохранения: ' + (result.message || 'Неизвестная ошибка'));
-                }
-            } catch (error) {
-                console.error('Save manager error:', error);
-                alert('Ошибка соединения с сервером');
-            }
-        }
-
-        async function saveDeliveryAdjustment() {
-            const newTerm = parseInt(document.getElementById('modalNewTerm').value);
-            const reason = document.getElementById('modalDeliveryReason').value.trim();
-
-            if (!newTerm || newTerm < 1) {
-                alert('Введите корректный срок поставки');
-                return;
-            }
-
-            if (!state.currentAdjustmentRow) {
-                alert('Ошибка: нет данных для сохранения');
-                return;
-            }
-
-            try {
-                const response = await fetch('http://127.0.0.1:8000/webhook/adjustment-delivery', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        unique_key: state.currentAdjustmentRow.uniqueKey,
-                        custom_term_days: newTerm,
-                        reason: reason,
-                        changed_by: 'procurement_user'
-                    })
-                });
-
-                const result = await response.json();
-
-                if (result.status === 'success') {
-                    closeModal('modalDelivery');
-                    alert('Срок поставки успешно изменен');
-                    if (state.report) {
-                        fetchReport();
-                    }
-                } else {
-                    alert('Ошибка сохранения: ' + (result.message || 'Неизвестная ошибка'));
-                }
-            } catch (error) {
-                console.error('Save delivery error:', error);
-                alert('Ошибка соединения с сервером');
-            }
-        }
-
-        function updateReportZone() {
-            let statusBlockHTML = '';
-
-            if (!state.lastUploadTime) {
-                statusBlockHTML = `
-                    <div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px; margin-bottom: 1rem; border-left: 3px solid var(--text-secondary);">
-                        <div style="font-weight: 600; color: var(--text-secondary);">📭 Данные ещё не загружались</div>
-                        <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem;">Загрузите файл ОСВ 60.02 для начала работы</div>
-                    </div>
-                `;
-            } else {
-                const isFresh = (Date.now() - state.lastUploadTime) < 24 * 3600 * 1000;
-                const dateStr = new Date(state.lastUploadTime).toLocaleString('ru-RU');
-                const color = isFresh ? 'var(--accent-green)' : 'var(--warning-orange)';
-                const text = isFresh ? 'Данные актуальны' : 'Данные устарели (>24ч)';
-
-                let statsLine = '';
-                if (state.lastEtlStats && state.lastEtlStats.rows_processed) {
-                    statsLine = `
-                        <div style="display: flex; gap: 0.75rem; margin-top: 0.75rem; flex-wrap: wrap; font-size: 0.8rem;">
-                            <span style="color: var(--accent-blue);">📊 Обработано: <strong>${state.lastEtlStats.rows_processed}</strong></span>
-                        </div>
-                    `;
-                }
-
-                statusBlockHTML = `
-                    <div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px; margin-bottom: 1rem; border-left: 3px solid ${color};">
-                        <div style="font-weight: 600; color: ${color}; margin-bottom: 0.25rem;">${text}</div>
-                        <div style="font-size: 0.85rem; color: var(--text-secondary);">Последняя загрузка: ${dateStr}</div>
-                        ${statsLine}
-                    </div>
-                `;
-            }
-
-            // ✅ Определяем, показывать ли вкладку ошибок (только для admin)
-            const showErrorTab = state.role === 'admin';
-
-            const reportHTML = `
-                <div class="report-placeholder">
-                    <h3 class="report-placeholder-title">Зона отчетности</h3>
-                    ${statusBlockHTML}
-                    <button class="btn btn-primary" style="max-width: 300px;" onclick="fetchReport()">📊 Сформировать отчет</button>
-
-                    <div class="tabs-container">
-                        <div class="tabs-header">
-                            <button class="tab-button active" onclick="switchTab('dashboard')">📊 Дашборд</button>
-                            <button class="tab-button" onclick="switchTab('nocodb')">📋 NocoDB</button>
-                            <button class="tab-button" onclick="switchTab('excel')">📥 Excel</button>
-                            ${showErrorTab ? '<button class="tab-button" onclick="switchTab(\'errors\')">🔴 Журнал ошибок</button>' : ''}
-                        </div>
-
-                        <div class="tab-content active" id="tab-dashboard">
-                            <div class="dashboard-container">
-                                <div class="kpi-grid">
-                                    <div class="kpi-card">
-                                        <div class="kpi-icon">💰</div>
-                                        <div class="kpi-value" id="kpi-total-amount">0 ₽</div>
-                                        <div class="kpi-label">Общая сумма авансов</div>
-                                    </div>
-                                    <div class="kpi-card">
-                                        <div class="kpi-icon">📄</div>
-                                        <div class="kpi-value" id="kpi-total-count">0</div>
-                                        <div class="kpi-label">Количество документов</div>
-                                    </div>
-                                    <div class="kpi-card">
-                                        <div class="kpi-icon">⏱️</div>
-                                        <div class="kpi-value" id="kpi-avg-overdue">0 дн.</div>
-                                        <div class="kpi-label">Средняя просрочка</div>
-                                    </div>
-                                </div>
-
-                                <div class="charts-grid">
-                                    <div class="chart-card">
-                                        <h3 class="chart-title">Распределение по статусам</h3>
-                                        <canvas id="statusChart"></canvas>
-                                    </div>
-                                    <div class="chart-card">
-                                        <h3 class="chart-title">Суммы по менеджерам</h3>
-                                        <canvas id="managerChart"></canvas>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="tab-content" id="tab-nocodb">
-                            <div id="tableContainer"></div>
-                        </div>
-
-                        <div class="tab-content" id="tab-excel">
-                            <button class="download-button" onclick="downloadExcel()">
-                                📥 Скачать Excel отчёт
-                            </button>
-                            <p style="color: var(--text-secondary); margin-top: 1rem;">Excel файл готов для скачивания. Нажмите кнопку выше.</p>
-                        </div>
-
-                        ${showErrorTab ? `
-                            <div class="tab-content" id="tab-errors">
-                                <div id="errorLogContent"></div>
-                            </div>
-                        ` : ''}
-                    </div>
-                </div>
-            `;
-
-            const zones = document.querySelectorAll('.report-zone-compact .report-content');
-            zones.forEach(zone => {
-                zone.innerHTML = reportHTML;
-            });
         }
 
         function renderWorkspace() {
             const workspace = document.getElementById('workspace');
 
-            if (!state.report) {
-                workspace.innerHTML = '<div style="text-align: center; padding: 3rem;"><h2>Добро пожаловать</h2><p style="color: var(--text-secondary); margin-top: 1rem;">Выберите отчёт для начала работы</p></div>';
+            if (!state.report || state.report !== 'reo') {
+                workspace.innerHTML = '<div style="text-align: center; padding: 3rem;"><h2>Добро пожаловать</h2>' +
+                    '<p style="color: var(--text-secondary); margin-top: 1rem;">Выберите отчёт для начала работы</p></div>';
                 return;
             }
-
-            // ✅ REO: отдельный workspace (дашборд + Excel), не 6002
-            if (state.report === 'reo') {
-                workspace.innerHTML = reoWorkspaceHTML();
-                initReoWorkspace();
+            if (!reoVisible()) {
+                workspace.innerHTML = '<div style="text-align: center; padding: 3rem;"><h2>Нет доступа</h2>' +
+                    '<p style="color: var(--text-secondary); margin-top: 1rem;">Отчёт «Демо-аналитика» доступен только ролям ' +
+                    'admin, accounting и management.</p></div>';
                 return;
             }
-
-            const reportLabel = reports.find(r => r.value === state.report)?.label || state.report;
-            const expectedDate = formatDateRU(getExpectedReportDate());
-
-            let statusBlockHTML = '';
-
-            if (!state.lastUploadTime) {
-                statusBlockHTML = `
-                    <div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px; margin-bottom: 1rem; border-left: 3px solid var(--text-secondary);">
-                        <div style="font-weight: 600; color: var(--text-secondary);">📭 Данные ещё не загружались</div>
-                        <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.5rem;">Загрузите файл ОСВ 60.02 для начала работы</div>
-                    </div>
-                `;
-            } else {
-                const isFresh = (Date.now() - state.lastUploadTime) < 24 * 3600 * 1000;
-                const dateStr = new Date(state.lastUploadTime).toLocaleString('ru-RU');
-                const color = isFresh ? 'var(--accent-green)' : 'var(--warning-orange)';
-                const text = isFresh ? 'Данные актуальны' : 'Данные устарели (>24ч)';
-
-                let statsLine = '';
-                if (state.lastEtlStats && state.lastEtlStats.rows_processed) {
-                    statsLine = `
-                        <div style="display: flex; gap: 0.75rem; margin-top: 0.75rem; flex-wrap: wrap; font-size: 0.8rem;">
-                            <span style="color: var(--accent-blue);">📊 Обработано: <strong>${state.lastEtlStats.rows_processed}</strong></span>
-                        </div>
-                    `;
-                }
-
-                statusBlockHTML = `
-                    <div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px; margin-bottom: 1rem; border-left: 3px solid ${color};">
-                        <div style="font-weight: 600; color: ${color}; margin-bottom: 0.25rem;">${text}</div>
-                        <div style="font-size: 0.85rem; color: var(--text-secondary);">Последняя загрузка: ${dateStr}</div>
-                        ${statsLine}
-                    </div>
-                `;
-            }
-
-            const reportZoneHTML = `
-                <div class="report-zone-compact">
-                    <div class="report-content">
-                        <div class="report-placeholder">
-                            <h3 class="report-placeholder-title">Зона отчетности</h3>
-                            ${statusBlockHTML}
-                            <button class="btn btn-primary" style="max-width: 300px;" onclick="fetchReport()">📊 Сформировать отчет</button>
-
-                            <div class="tabs-container">
-                                <div class="tabs-header">
-                                    <button class="tab-button active" onclick="switchTab('dashboard')">📊 Дашборд</button>
-                                    <button class="tab-button" onclick="switchTab('nocodb')">📋 NocoDB</button>
-                                    <button class="tab-button" onclick="switchTab('excel')">📥 Excel</button>
-                                    ${state.role === 'admin' ? '<button class="tab-button" onclick="switchTab(\'errors\')">🔴 Журнал ошибок</button>' : ''}
-                                </div>
-
-                                <div class="tab-content active" id="tab-dashboard">
-                                    <div class="dashboard-container">
-                                        <div class="kpi-grid">
-                                            <div class="kpi-card">
-                                                <div class="kpi-icon">💰</div>
-                                                <div class="kpi-value" id="kpi-total-amount">0 ₽</div>
-                                                <div class="kpi-label">Общая сумма авансов</div>
-                                            </div>
-                                            <div class="kpi-card">
-                                                <div class="kpi-icon">📄</div>
-                                                <div class="kpi-value" id="kpi-total-count">0</div>
-                                                <div class="kpi-label">Количество документов</div>
-                                            </div>
-                                            <div class="kpi-card">
-                                                <div class="kpi-icon">⏱️</div>
-                                                <div class="kpi-value" id="kpi-avg-overdue">0 дн.</div>
-                                                <div class="kpi-label">Средняя просрочка</div>
-                                            </div>
-                                        </div>
-
-                                        <div class="charts-grid">
-                                            <div class="chart-card">
-                                                <h3 class="chart-title">Распределение по статусам</h3>
-                                                <canvas id="statusChart"></canvas>
-                                            </div>
-                                            <div class="chart-card">
-                                                <h3 class="chart-title">Суммы по менеджерам</h3>
-                                                <canvas id="managerChart"></canvas>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="tab-content" id="tab-nocodb">
-                                    <div id="tableContainer"></div>
-                                </div>
-
-                                <div class="tab-content" id="tab-excel">
-                                    <button class="download-button" onclick="downloadExcel()">
-                                        📥 Скачать Excel отчёт
-                                    </button>
-                                    <p style="color: var(--text-secondary); margin-top: 1rem;">Excel файл готов для скачивания. Нажмите кнопку выше.</p>
-                                </div>
-
-                                ${state.role === 'admin' ? `
-                                    <div class="tab-content" id="tab-errors">
-                                        <div id="errorLogContent"></div>
-                                    </div>
-                                ` : ''}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            `;
-
-            if (state.role === 'accounting') {
-                workspace.innerHTML = `
-                    <div class="workspace-accounting">
-                        <div class="upload-zone">
-                            <h2 class="card-title">📤 Загрузка ОСВ 60.02</h2>
-                            <p class="card-subtitle">${reportLabel} • Режим: ${state.role}</p>
-
-                            <div class="upload-zone-grid">
-                                <div class="upload-info">
-                                    <div class="upload-info-title">📋 Правила формирования ОСВ 60.02:</div>
-                                    <div class="upload-info-text">
-                                        <strong>1. Период и дата:</strong><br>
-                                        • Период: 1 день<br>
-                                        • Дата: вчерашний день<br><br>
-
-                                        <strong>2. Обязательные субконто (в порядке):</strong><br>
-                                        • Счет<br>
-                                        • Документы расчетов с контрагентом.ЦФО<br>
-                                        • Документы расчетов с контрагентом.Физ.лицо<br>
-                                        • Контрагенты<br>
-                                        • Контрагенты.ИНН<br>
-                                        • Договоры<br>
-                                        • Документы расчетов с контрагентом<br>
-                                        • Документы расчетов с контрагентом.Срок поставки<br><br>
-
-                                        <strong>3. Формат и имя файла:</strong><br>
-                                        • Формат: <strong>Excel (.xlsx)</strong><br>
-                                        • Имя: <strong>input_osv6002_ДД.ММ.ГГГГ.xlsx</strong><br>
-                                        • Пример: <strong>input_osv6002_${expectedDate}.xlsx</strong><br>
-                                        • <strong>Без кириллицы</strong> в имени файла<br>
-                                        • Обязательно наличие даты в формате <strong>ДД.ММ.ГГГГ</strong><br><br>
-
-                                        <strong>4. Пример настроек в 1С:</strong><br>
-                                        <em style="font-size: 0.75rem; color: var(--text-secondary);">См. скриншот справа →</em>
-                                    </div>
-                                </div>
-
-                                <div class="screenshot-container">
-                                    <img src="1c_settings.png" alt="Настройки 1С для формирования ОСВ 60.02">
-                                </div>
-                            </div>
-
-                            <div class="date-hint">📅 Ожидаемая дата: <strong>${expectedDate}</strong></div>
-
-                            <div class="upload-controls">
-                                <div class="file-input-wrapper">
-                                    <input type="file" id="fileInput" accept=".xlsx,.xls" onchange="handleFileSelect(event)">
-                                    <div class="file-input-button"><span>📁</span><span>Выбрать файл</span></div>
-                                </div>
-                                <button id="btnUpdate" class="btn btn-primary" onclick="handleUpdate()" disabled>
-                                    🔄 Обновить данные в системе
-                                </button>
-                            </div>
-
-                            <div id="fileStatus" class="file-status"></div>
-                        </div>
-
-                        ${reportZoneHTML}
-                    </div>
-                `;
-            } else if (state.role === 'procurement' || state.role === 'manager') {
-                workspace.innerHTML = `
-                    <div class="workspace-procurement">
-                        ${reportZoneHTML}
-                    </div>
-                `;
-            } else if (state.role === 'admin') {
-                workspace.innerHTML = `
-                    <div class="workspace-admin">
-                        ${reportZoneHTML}
-                    </div>
-                `;
-                // ✅ Автоматически загружаем журнал ошибок для admin
-                fetchErrorLog();
-            } else {
-                workspace.innerHTML = `
-                    <div class="workspace-single">
-                        ${reportZoneHTML}
-                    </div>
-                `;
-            }
+            workspace.innerHTML = reoWorkspaceHTML();
+            initReoWorkspace();
         }
 
         document.addEventListener('DOMContentLoaded', () => {
-            const savedReport = localStorage.getItem('selectedReport');
             const savedRole = localStorage.getItem('selectedRole');
-
-            if (savedReport) {
-                document.getElementById('reportSelect').value = savedReport;
-                state.report = savedReport;
-            }
-
             if (savedRole) {
                 document.getElementById('roleSelect').value = savedRole;
                 state.role = savedRole;
